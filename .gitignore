@@ -2,19 +2,12 @@ __pycache__/
 *.pyc
 .venv/
 .env
-data/store/*.parquet
-data/logs/*
-data/health/*
-data/records/*
-data/journals/*
-data/knowledge/*
-data/research/*
-data/*.sqlite
-!data/**/.gitkeep
+.env.*
+!.env.example
+# Nothing under data/ is ever committed: it is the store, the audit trail, journals, fund data.
+data/
 config/limits.yaml
 *.egg-info/
 .pytest_cache/
-data/luna_build*.tgz
-data/handoff/
-data/backups/
 *.bak
+docs/MODEL_DOCUMENT.md
