@@ -1,3 +1,4 @@
+import pytest
 """Point LUNA_HOME at a throwaway directory before any luna module is imported.
 
 core.config computes PATHS once at import time and core.audit binds the audit
@@ -14,3 +15,11 @@ import tempfile
 if not any(m.startswith("luna.") for m in sys.modules):
     os.environ["LUNA_HOME"] = tempfile.mkdtemp(prefix="luna-test-")
     os.environ.pop("PROPERTY_DB", None)
+
+
+@pytest.fixture(autouse=True)
+def _plenty_of_disk(monkeypatch):
+    """The disk guard reads the real drive; on a full laptop every chat test would see "drive nearly full"
+    instead of the path under test. Tests of the guard itself patch disk_free_gb explicitly."""
+    from luna.core import llm
+    monkeypatch.setattr(llm, "disk_free_gb", lambda path=None: 100.0)

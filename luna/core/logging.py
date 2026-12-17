@@ -61,11 +61,19 @@ class Health:
         self.path = path or (PATHS.health / f"{service}.json")
 
     def _read(self) -> dict:
-        if self.path.exists():
+        # A concurrent os.replace makes read_text raise PermissionError on Windows for a few ms; retry, then
+        # treat the file as unreadable rather than crash a heartbeat.
+        for attempt in range(6):
+            if not self.path.exists():
+                break
             try:
                 return json.loads(self.path.read_text())
             except json.JSONDecodeError:
-                pass
+                break
+            except PermissionError:
+                time.sleep(0.02 * (attempt + 1))
+            except OSError:
+                break
         return {"service": self.service}
 
     def _write(self, d: dict) -> None:
@@ -77,11 +85,11 @@ class Health:
         # file for a few ms makes os.replace fail with WinError 5/32 instead of waiting.
         tmp = self.path.with_name(f"{self.path.stem}.{os.getpid()}.{threading.get_ident()}.tmp")
         tmp.write_text(json.dumps(d, indent=2, default=str))
-        for attempt in range(8):
+        for attempt in range(10):
             try:
                 os.replace(tmp, self.path)
                 return
-            except PermissionError:
+            except (PermissionError, FileExistsError):
                 time.sleep(0.02 * (attempt + 1))
         try:
             tmp.unlink()

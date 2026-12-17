@@ -79,7 +79,7 @@ def index() -> dict:
         for p in sorted(root.rglob("*")):
             if p.suffix.lower() not in (".md", ".txt", ".pdf") or not p.is_file():
                 continue
-            rel = str(p.relative_to(root))
+            rel = p.relative_to(root).as_posix()   # one id on every OS
             seen.add(rel)
             mtime = p.stat().st_mtime
             row = con.execute("SELECT id, mtime FROM docs WHERE path=?", (rel,)).fetchone()

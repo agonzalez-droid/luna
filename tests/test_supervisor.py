@@ -133,9 +133,10 @@ def test_stop_all_terminates_children(tmp_path: Path):
     pids = [p.pid for p in sup.children.values()]
     sup.stop_all(grace=5)
     assert all(p.poll() is not None for p in sup.children.values())
-    for pid in pids:
-        with pytest.raises((ProcessLookupError, PermissionError, OSError)) if os.name != "nt" else pytest.raises(Exception):
-            os.kill(pid, 0)
+    if os.name != "nt":   # os.kill(pid, 0) is not a liveness probe on Windows; poll() above is the proof there
+        for pid in pids:
+            with pytest.raises((ProcessLookupError, PermissionError, OSError)):
+                os.kill(pid, 0)
     assert sup.stopping and sup.tick() == []              # no restarts after stop
 
 

@@ -97,7 +97,7 @@ def _env_switches() -> list[str]:
     if not p.exists():
         return ["(.env.example missing)"]
     rows, note = ["| variable | note |", "|---|---|"], ""
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in p.read_text(encoding="utf-8").replace("\r\n", "\n").splitlines():
         if line.startswith("#"):
             note = line.lstrip("# -").strip()
             continue
@@ -172,7 +172,7 @@ def build_operator_manual() -> str:
         "Copied from `CLAUDE.md`, which is the source:",
         "",
     ]
-    cl = (REPO_ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+    cl = (REPO_ROOT / "CLAUDE.md").read_text(encoding="utf-8").replace("\r\n", "\n")
     m = re.search(r"## Rules that are not negotiable\n(.*?)\n## ", cl, re.S)
     if m:
         lines += [ln for ln in m.group(1).strip().splitlines()]

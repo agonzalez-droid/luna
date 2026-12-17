@@ -53,3 +53,14 @@ def test_wired():
     from luna.skills.model_doc import build_model_doc
     md, facts = build_model_doc()
     assert "Offline evals" in md and "offline_eval" in facts
+
+
+def test_disk_guard_parks_the_local_model(monkeypatch):
+    """The one place a test is allowed to see a full drive: the guard itself. Everything else gets 100 GB
+    from conftest so a full laptop never decides a test's outcome."""
+    from luna.core import llm
+    from luna.tools import agent as ag
+    monkeypatch.setattr(llm, "disk_free_gb", lambda path=None: 0.4)
+    monkeypatch.setattr(ag.ENV.__class__, "chat_backend", property(lambda self: "ollama"), raising=False)
+    out = ag.Agent().chat("explain what Black-Litterman does in two sentences", session_id="disk-test")
+    assert "drive is nearly full" in out

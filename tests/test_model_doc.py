@@ -20,12 +20,19 @@ from luna.skills import model_doc, registry_skill
 FIX = Path(__file__).parent / "fixtures" / "model_doc"
 
 
+def _unlink(p):
+    try:
+        p.unlink()
+    except (PermissionError, FileNotFoundError):   # Windows holds sqlite/log handles a little longer
+        pass
+
+
 def _clean():
     for p in PATHS.records.glob("*.json"):
-        p.unlink()
+        _unlink(p)
     for p in (PATHS.registry_db, PATHS.limits_file, PATHS.home / "docs" / model_doc.DOC_NAME):
         if p.exists():
-            p.unlink()
+            _unlink(p)
     shutil.rmtree(PATHS.store, ignore_errors=True)
     PATHS.store.mkdir(parents=True, exist_ok=True)
 

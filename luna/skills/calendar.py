@@ -169,7 +169,7 @@ def load_events(horizon: date | None = None) -> tuple[list[dict], dict]:
         for e in evs:
             e["source"] = p.name if p.parent != PATHS.data else "luna"
         events += evs
-        meta["sources"].append(str(p.relative_to(PATHS.data)))
+        meta["sources"].append(p.relative_to(PATHS.data).as_posix())
         meta["unsupported_rrules"] += bad
     events.sort(key=lambda e: (e["start"], e["title"]))
     return events, meta
