@@ -12,7 +12,6 @@ goto :end
 :found
 echo -- clearing read-only flags (files delivered over the desktop link arrive read-only and tar skips them) >> %LOG%
 attrib -R /S /D * >> %LOG% 2>&1
-attrib -R .env .env.example .gitignore .github\*.* .github\workflows\*.* >> %LOG% 2>&1
 echo -- extracting %TGZ% >> %LOG%
 tar -xzf %TGZ% --exclude=./.env --exclude=./.env.* --exclude=./config/limits.yaml >> %LOG% 2>&1
 echo rc=%errorlevel% >> %LOG%
