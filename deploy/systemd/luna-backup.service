@@ -1,0 +1,22 @@
+# One backup run (scripts/backup.py). Triggered by luna-backup.timer; run by hand with
+#   systemctl start luna-backup
+[Unit]
+Description=Luna nightly backup
+After=luna.service
+
+[Service]
+Type=oneshot
+User=__LUNA_USER__
+Group=__LUNA_USER__
+WorkingDirectory=__LUNA_HOME__
+EnvironmentFile=-__LUNA_HOME__/.env
+Environment=LUNA_HOME=__LUNA_HOME__
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__LUNA_HOME__/.venv/bin/python scripts/backup.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+# data/ for the backup's own state; LUNA_BACKUP_DIR (if set in .env) must be added to
+# ReadWritePaths by hand when it lives outside LUNA_HOME.
+ReadWritePaths=__LUNA_HOME__/data
+PrivateTmp=true

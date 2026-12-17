@@ -1,0 +1,32 @@
+{
+  "id": "20261020T090000_newer1",
+  "kind": "backtest",
+  "ts": "2026-10-20T09:00:00+00:00",
+  "start": "2025-01-02",
+  "end": "2026-10-17",
+  "universe": [
+    "AAA",
+    "BBB",
+    "CCC"
+  ],
+  "method": "hrp",
+  "starting_cash": 10000.0,
+  "slippage_bps": 5,
+  "point_in_time": {
+    "rule": "known_at <= rebalance day 08:35 America/Chicago",
+    "views": "point_in_time",
+    "in_sample": false
+  },
+  "limits_sha256": "0123456789abcdef",
+  "metrics": {
+    "cagr": 0.081,
+    "sharpe": 1.1,
+    "max_drawdown": -0.08,
+    "turnover_annual": 1.4,
+    "n_rebalances": 21,
+    "n_skipped": 0
+  },
+  "benchmark": {},
+  "rebalances": [],
+  "notes": []
+}

@@ -1,0 +1,25 @@
+# Delegate routing evals: which worker a task goes to. kind: write | code | lookup
+- q: "draft a memo on why we are waiting on the mini PC"
+  kind: write
+- q: "write me a one pager on the DRAM shortage for Patmos"
+  kind: write
+- q: "summarize the last three journal entries"
+  kind: write
+- q: "compare HRP and Black-Litterman for a 10 name book"
+  kind: write
+- q: "fix the retry bug in logging.py"
+  kind: code
+- q: "add a test for the store dedupe"
+  kind: code
+- q: "refactor the collector price_starts helper"
+  kind: code
+- q: "there's a traceback in the valuation service"
+  kind: code
+- q: "price of AAPL"
+  kind: lookup
+- q: "weather tomorrow"
+  kind: lookup
+- q: "how many days until finals"
+  kind: lookup
+- q: "hey"
+  kind: lookup

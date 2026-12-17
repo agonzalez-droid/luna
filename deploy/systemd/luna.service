@@ -1,0 +1,41 @@
+# Luna: every service under one supervisor (luna/supervisor.py).
+# Installed by scripts/install_linux.sh, which replaces __LUNA_HOME__ and __LUNA_USER__.
+#   systemctl status luna      journalctl -u luna -f      ls __LUNA_HOME__/data/logs/proc_*.log
+[Unit]
+Description=Luna (personal assistant + quant services)
+After=network-online.target
+Wants=network-online.target
+# Ollama is optional; if its unit exists, start after it so the first chat does not stub.
+After=ollama.service
+
+[Service]
+Type=simple
+User=__LUNA_USER__
+Group=__LUNA_USER__
+WorkingDirectory=__LUNA_HOME__
+EnvironmentFile=-__LUNA_HOME__/.env
+Environment=LUNA_HOME=__LUNA_HOME__
+Environment=PYTHONUNBUFFERED=1
+Environment=LUNA_BACKUP_BY_SYSTEMD=1
+Environment=TZ=America/Chicago
+ExecStart=__LUNA_HOME__/.venv/bin/python -m luna.supervisor
+# The supervisor handles SIGTERM: terminates every child, waits 10 s, then kills.
+KillSignal=SIGTERM
+KillMode=mixed
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=10
+
+# Hardening. The repo is read-only to the service except data/ (store, logs, records,
+# health, sqlite files) and config/ is read-only on purpose: limits.yaml is signed by a human.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__LUNA_HOME__/data __LUNA_HOME__/docs
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

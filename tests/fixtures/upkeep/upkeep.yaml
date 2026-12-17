@@ -1,0 +1,48 @@
+# Test fixture. Tests pin "today" to 2026-10-29; every date here is relative to that.
+vehicles:
+  - name: Pilot
+    year: 2014
+    make: Honda
+    model: Pilot
+    mileage: 148200
+    mileage_as_of: 2026-10-20
+    mileage_log:
+      - {date: 2026-09-10, miles: 146900}
+      - {date: 2026-10-20, miles: 148200}     # 1300 mi / 40 d = 32.5 mi/day
+    items:
+      - task: oil change            # due 150000 mi or 2026-12-15: neither inside the default window
+        every_miles: 5000
+        every_months: 6
+        last_miles: 145000
+        last_date: 2026-06-15
+      - task: tire rotation         # due 149000 mi: inside projected 30 d + 500 mi
+        every_miles: 6000
+        last_miles: 143000
+      - task: registration          # due 2026-11-12
+        every_months: 12
+        last_date: 2025-11-12
+      - task: brake fluid           # due 2027-05-01: not due
+        every_months: 36
+        last_date: 2024-05-01
+      - task: cabin air filter      # never recorded
+        every_miles: 15000
+home:
+  - task: furnace filter            # due 2026-10-20: overdue
+    every_months: 3
+    last_date: 2026-07-20
+  - task: gutters                   # fall item, last done last fall
+    every_months: 12
+    season: fall
+    last_date: 2025-11-02
+  - task: smoke detector batteries  # due 2027-03-01: not due
+    every_months: 12
+    last_date: 2026-03-01
+warranties:
+  - item: water heater
+    expires: 2027-03-01
+    notes: Rheem, receipt in the garage drawer
+  - item: laptop
+    expires: 2026-12-15
+    notes: Dell, 1-year
+  - item: phone screen
+    expires: 2026-10-10

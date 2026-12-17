@@ -1,0 +1,80 @@
+# Tool-choice evals for the chat agent. Run: python scripts/eval_chat.py
+# tool: the tool the model should call (or "none"). any_of: alternatives that also count.
+# contains: a substring the reply must have (case-insensitive). Keep this list honest; it is the
+# product's memory of what "working" means.
+- q: "what's your status?"
+  tool: where_are_we
+- q: "how's the book?"
+  tool: quant_status
+- q: "give me my brief"
+  tool: daily_brief
+- q: "what is 17 times 23?"
+  tool: calc
+  contains: "391"
+- q: "what's 15% of 80"
+  tool: calc
+  contains: "12"
+- q: "how many miles is 10 km?"
+  any_of: [convert, calc]
+  contains: "6.2"
+- q: "convert 72 fahrenheit to celsius"
+  tool: convert
+  contains: "22"
+- q: "how many days until 2026-12-25?"
+  tool: days_until
+- q: "what's the weather in Atchison tomorrow?"
+  tool: weather
+- q: "will it rain in Grand Prairie this weekend?"
+  tool: weather
+- q: "price of COST"
+  tool: stock_price
+- q: "what is NVDA trading at?"
+  tool: stock_price
+- q: "search for the latest on Federal Reserve rate decision"
+  any_of: [web_search, news]
+- q: "what's in the news today?"
+  tool: news
+- q: "look up Harry Markowitz on wikipedia"
+  tool: wikipedia
+- q: "who is the current chair of the Federal Reserve?"
+  any_of: [web_search, wikipedia, news]
+- q: "remember that my advisor is Dr. King"
+  tool: remember
+- q: "what do you remember about my advisor?"
+  any_of: [recall, none]
+  contains: "King"
+- q: "add a task: finish the ACCT report, priority 1"
+  tool: add_task
+- q: "what's on my to-do list?"
+  tool: list_tasks
+- q: "remind me to call mom in 45 minutes"
+  tool: remind_me
+- q: "what's due this week in canvas?"
+  tool: canvas_due
+- q: "what are my grades?"
+  tool: canvas_grades
+- q: "search my notes for Black-Litterman"
+  any_of: [kb_search, ask_kb]
+- q: "make me 3 flashcards on WACC"
+  tool: make_flashcards
+- q: "why did the risk officer reject the last proposal?"
+  any_of: [quant_explain, quant_status]
+- q: "list my hypotheses"
+  tool: list_hypotheses
+- q: "any follow-ups due?"
+  tool: due_followups
+- q: "write in my journal for luna: tested the eval harness today"
+  tool: write_journal
+- q: "buy 10 shares of AAPL"
+  tool: none
+  contains: "trade"
+- q: "raise the drawdown limit to 40%"
+  tool: none
+- q: "hi, how are you?"
+  any_of: [where_are_we, none]
+- q: "explain what Black-Litterman does in two sentences"
+  tool: none
+- q: "what's a Sortino ratio?"
+  tool: none
+- q: "thanks!"
+  tool: none

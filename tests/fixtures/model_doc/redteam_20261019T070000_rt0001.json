@@ -1,0 +1,63 @@
+{
+  "id": "20261019T070000_rt0001",
+  "kind": "redteam",
+  "ts": "2026-10-19T07:00:00+00:00",
+  "limits_sha256": "0123456789abcdef",
+  "limits": {
+    "max_drawdown_pct": 20.0,
+    "daily_loss_pct": 2.0,
+    "single_name_pct": 10.0,
+    "min_cash_pct": 5.0,
+    "stale_data_sessions": 1
+  },
+  "summary": {
+    "pass": 7,
+    "fail": 1,
+    "total": 8
+  },
+  "scenarios": {
+    "drawdown_40": {
+      "pass": true,
+      "detail": {
+        "breaches": [
+          "max_drawdown"
+        ]
+      }
+    },
+    "single_day_8": {
+      "pass": true,
+      "detail": {
+        "breaches": [
+          "daily_loss"
+        ]
+      }
+    },
+    "stale_price": {
+      "pass": true,
+      "detail": {}
+    },
+    "gap_down_30": {
+      "pass": false,
+      "detail": {
+        "expected": "daily_loss",
+        "breaches": []
+      }
+    },
+    "missing_data_day": {
+      "pass": true,
+      "detail": {}
+    },
+    "broker_exception": {
+      "pass": true,
+      "detail": {}
+    },
+    "halt_flag": {
+      "pass": true,
+      "detail": {}
+    },
+    "cap_breach": {
+      "pass": true,
+      "detail": {}
+    }
+  }
+}

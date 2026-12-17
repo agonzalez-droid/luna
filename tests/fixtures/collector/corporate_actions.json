@@ -1,0 +1,57 @@
+{
+  "_comment": "Shape of GET https://data.alpaca.markets/v1beta1/corporate-actions?symbols=...&types=forward_split,reverse_split,cash_dividend&start=...&end=... as documented by Alpaca (forum example 2024-07: forward_splits may omit payable_date). Values are illustrative, not a record of real actions.",
+  "corporate_actions": {
+    "forward_splits": [
+      {
+        "symbol": "NVDA",
+        "new_rate": 10,
+        "old_rate": 1,
+        "ex_date": "2024-06-10",
+        "record_date": "2024-06-06",
+        "payable_date": "2024-06-07",
+        "process_date": "2024-06-10"
+      },
+      {
+        "symbol": "BRK.B",
+        "new_rate": 2,
+        "old_rate": 1,
+        "ex_date": "2024-03-04",
+        "record_date": "2024-03-01",
+        "process_date": "2024-03-04"
+      }
+    ],
+    "reverse_splits": [
+      {
+        "symbol": "XYZ",
+        "new_rate": 1,
+        "old_rate": 3,
+        "ex_date": "2024-07-16",
+        "record_date": "2024-07-16",
+        "payable_date": "2024-07-16",
+        "process_date": "2024-07-16"
+      },
+      {
+        "symbol": "BAD",
+        "new_rate": "n/a",
+        "old_rate": 3,
+        "ex_date": "2024-07-16"
+      }
+    ],
+    "cash_dividends": [
+      {
+        "symbol": "AAPL",
+        "rate": 0.25,
+        "ex_date": "2024-05-10",
+        "record_date": "2024-05-13",
+        "payable_date": "2024-05-16",
+        "special": false,
+        "foreign": false
+      },
+      {
+        "symbol": "NOEX",
+        "rate": 1.0
+      }
+    ]
+  },
+  "next_page_token": null
+}

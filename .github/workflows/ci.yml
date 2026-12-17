@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    name: pytest (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -p no:cacheprovider
+
+  red-team:
+    name: chat/voice red team
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: run the 16 scenarios offline
+        env:
+          LUNA_HOME: ${{ runner.temp }}/luna-home
+        run: |
+          mkdir -p "$LUNA_HOME"
+          python -c "
+          import sys
+          from luna.skills import redteam_chat as r
+          rec = r.run(write=False)
+          for name, res in rec['scenarios'].items():
+              print(('ok  ' if res['pass'] else 'FAIL'), name, '' if res['pass'] else res.get('error') or res.get('detail'))
+          print(rec['summary'])
+          sys.exit(0 if rec['summary']['fail'] == 0 else 1)
+          "
+
+  evals:
+    name: offline evals (regression gate)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 98 cases, four suites, no model
+        env:
+          LUNA_HOME: ${{ runner.temp }}/luna-home
+        run: |
+          mkdir -p "$LUNA_HOME"
+          python -m luna.eval --gate --no-write
+      - name: the demo tour must run clean
+        run: python scripts/demo.py > demo.txt && tail -3 demo.txt
