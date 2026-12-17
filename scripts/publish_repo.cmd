@@ -7,6 +7,8 @@ set LOG=data\logs\publish_repo.txt
 echo ==== publish_repo %date% %time% > %LOG%
 where gh >> %LOG% 2>&1 || (echo gh not installed: winget install GitHub.cli ^&^& gh auth login >> %LOG% & goto :end)
 git status --short >> %LOG% 2>&1
+rem Belt and braces over .gitignore: nothing from data\ or any .env may ever leave the box.
+git status --porcelain | findstr /R /C:" data/" /C:" \.env" >> %LOG% 2>&1 && (echo REFUSING: private files would be committed; fix .gitignore first >> %LOG% & goto :end)
 git add -A >> %LOG% 2>&1
 git commit -q -m "laptop: local changes before first push" >> %LOG% 2>&1
 gh repo create luna --private --source=. --remote=origin --push >> %LOG% 2>&1
