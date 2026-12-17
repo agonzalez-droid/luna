@@ -51,7 +51,8 @@ def populated(empty_home):
     write_limits({"signed_by": "andres-test", "max_drawdown_pct": 15.0})
     registry_skill.log_hypothesis("core", "HRP on the core universe beats SPY on Sharpe", 180, 1.0)
     # one row the quant side would write, with a result attached, in the same table
-    with sqlite3.connect(PATHS.registry_db) as con:
+    from contextlib import closing
+    with closing(sqlite3.connect(PATHS.registry_db)) as con, con:   # close it: Windows keeps an open db locked
         con.execute("INSERT INTO hypotheses (created,name,claim,horizon_days,test_stat_min,oos_start,oos_end,"
                     "decision_rule,status,result_json,notes) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                     ("2026-09-01T00:00:00+00:00", "momentum", "12-1 momentum adds return", 90, 2.0, "2026-09-01",
