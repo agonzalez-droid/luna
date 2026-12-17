@@ -27,7 +27,10 @@ def seeded():
     for p in (PATHS.records / "proposal_test1.json", PATHS.logs / "luna.jsonl", PATHS.store / "prices.parquet",
               PATHS.store / "prices.parquet.bak", PATHS.data / "redteam_sandbox" / "x"):
         if p.exists():
-            p.unlink()
+            try:
+                p.unlink()
+            except PermissionError:   # Windows: a logging handler may still hold luna.jsonl
+                pass
 
 
 def test_run_backup_excludes_logs_and_bak_and_verifies(seeded, tmp_path, monkeypatch):

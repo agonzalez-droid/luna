@@ -23,3 +23,10 @@ def _plenty_of_disk(monkeypatch):
     instead of the path under test. Tests of the guard itself patch disk_free_gb explicitly."""
     from luna.core import llm
     monkeypatch.setattr(llm, "disk_free_gb", lambda path=None: 100.0)
+
+
+@pytest.fixture(autouse=True)
+def _no_live_ollama(monkeypatch):
+    """A laptop with Ollama running would answer the tests that expect the offline fallback. Point the
+    client at a closed port; tests that model a reachable Ollama patch _ollama / httpx themselves."""
+    monkeypatch.setenv("OLLAMA_URL", "http://127.0.0.1:9")

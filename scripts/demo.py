@@ -25,6 +25,11 @@ def main(argv=None) -> int:
     ap.add_argument("--home", default="", help="LUNA_HOME to run in (default: a fresh temp dir, so nothing real is touched)")
     a = ap.parse_args(argv)
     home = a.home or tempfile.mkdtemp(prefix="luna-demo-")
+    for stream in (sys.stdout, sys.stderr):   # Windows consoles default to cp1252; the tour uses arrows
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     os.environ["LUNA_HOME"] = home
     os.environ.setdefault("LUNA_CHAT_BACKEND", "ollama")
     sys.path.insert(0, str(ROOT))
